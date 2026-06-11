@@ -42,14 +42,29 @@ def recommend(selected_movies):
                 recommended_movies.add(movies.iloc[i[0]]["title"])  # Extract title
     return list(recommended_movies)
 
-@app.route('/recommend', methods=['POST'])
+# @app.route('/recommend', methods=['POST'])
+# def get_recommendations():
+#     data = request.get_json()
+#     selected_movies = data.get("selected_movies", [])
+#     recommendations = recommend(selected_movies)
+#     return jsonify({"recommended_movies": recommendations})
+
+
+# @app.route("/add_movie", methods=["GET", "POST"])
+@app.route("/recommend", methods=["POST"])
 def get_recommendations():
     data = request.get_json()
     selected_movies = data.get("selected_movies", [])
+
+    # print("Selected:", selected_movies)
+
     recommendations = recommend(selected_movies)
+
+    # print("Recommendations:", recommendations)
+
     return jsonify({"recommended_movies": recommendations})
 
-@app.route("/add_movie", methods=["GET", "POST"])
+
 def add_movies():
     if request.method == "POST":
         title = request.form.get("title")
