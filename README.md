@@ -102,11 +102,11 @@ http://127.0.0.1:5000
 
 ## 🔮 Future Improvements
 
-* Movie posters for recommendations
+* Movie posters for recommendation
 * TMDB API integration
 * User authentication
 * Watchlist functionality
-* Movie ratings and reviews
+* Movie ratings and review
 * Cloud deployment
 
 ## 👨‍💻 Contributors
